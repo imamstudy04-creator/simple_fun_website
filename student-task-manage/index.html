@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Task Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <header>
+            <div>
+                <p class="eyebrow">YOUR PERSONAL WORKSPACE</p>
+                <h1>Student Task Manager 🎓</h1>
+                <p class="subtitle">Plan your day / Task. Finish your goals.</p>
+            </div>
+            <div class="date" id="today"></div>
+        </header>
+
+        <section class="stats">
+            <div class="stat-card">
+                <span>Total Tasks</span>
+                <h2 id="total">0</h2>
+            </div>
+            <div class="stat-card">
+                <span>Completed</span>
+                <h2 id="completed">0</h2>
+            </div>
+            <div class="stat-card">
+                <span>Pending</span>
+                <h2 id="pending">0</h2>
+            </div>
+        </section>
+
+        <section class="task-panel">
+            <h2>Add a New Task</h2>
+
+            <form id="taskForm">
+                <input id="taskInput" type="text"
+                    placeholder="What do you need to do?" required>
+
+                <div class="form-row">
+                    <select id="category">
+                        <option value="Assignment">Assignment</option>
+                        <option value="Exam">Exam</option>
+                        <option value="Study">Study</option>
+                        <option value="Personal">Personal</option>
+                    </select>
+
+                    <input id="deadline" type="date" required>
+                    <button type="submit">+ Add Task</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="tasks-section">
+            <div class="task-heading">
+                <h2>My Tasks</h2>
+                <select id="filter">
+                    <option value="all">All Tasks</option>
+                    <option value="pending">Pending</option>
+                    <option value="completed">Completed</option>
+                </select>
+            </div>
+
+            <div id="taskList"></div>
+            <p id="emptyMessage" class="empty">
+                No tasks yet. mapla taska add pannuda ✨
+            </p>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
